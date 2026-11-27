@@ -1020,6 +1020,9 @@ const char* QZQSM::dc5ta2str(int h, int m)
   if ((h == 31) && (m == 63)) {
     return "到達";
   }
+  if ((h == 30) && (m == 62)) {
+    return "不明";
+  }
   snprintf(_undefMessage, sizeof(_undefMessage),
            "%d時%d分", h, m);
   return _undefMessage;
@@ -1035,6 +1038,7 @@ const char* QZQSM::dc5th2str(int code)
   case  4: return "5m";
   case  5: return "10m";
   case  6: return "10m超";
+  case 13: return "該当情報なし";
   case 14: return "不明";
   case 15: return "その他の津波の高さ";
   default:
@@ -1198,7 +1202,8 @@ void QZQSM::decode_dc5()
     _u.Dc5.site[num].TaM = get_val(90 + (26 * num), 6);
     _u.Dc5.site[num].Th  = get_val(96 + (26 * num), 4);
     _u.Dc5.site[num].Pl  = get_val(100 + (26 * num), 10);
-    if ((_u.Dc5.site[num].TaH != 31) && (_u.Dc5.site[num].TaM != 63)) {
+    if (((_u.Dc5.site[num].TaH != 31) && (_u.Dc5.site[num].TaM != 63)) &&
+        ((_u.Dc5.site[num].TaH != 30) && (_u.Dc5.site[num].TaM != 62))) {
       utc2jst(_Header.AtMo, _Header.AtD, _u.Dc5.site[num].TaH, _u.Dc5.site[num].TaM);
     }
   }
@@ -4119,6 +4124,8 @@ const char* QZQSM::dc11pl2str(uint64_t code)
   case 879999999999: return "中国地方のその他の河川";
   case 880801000100: return "重信川(愛媛県)";
   case 880802000100: return "肱川(愛媛県)";
+  case 880801000200: return "石手川(愛媛県)";
+  case 880802000103: return "肱川水系肱川（菅田～鹿野川）(愛媛県)";
   case 880803000100: return "四万十川(高知県)";
   case 880804000100: return "仁淀川(高知県)";
   case 880805000100: return "物部川(高知県)";
@@ -4138,7 +4145,8 @@ const char* QZQSM::dc11pl2str(uint64_t code)
   case 890905000100: return "嘉瀬川(佐賀県)";
   case 890906000102: return "筑後川下流部(福岡県・佐賀県)";
   case 890906000104: return "筑後川上中流部(大分県・福岡県)";
-  case 890907000100: return "矢部川(福岡県)";
+  case 890907000100: return "矢部川下流部(福岡県)";
+  case 890907000103: return "矢部川中流部(福岡県)";
   case 890908000100: return "菊池川水系(熊本県)";
   case 890909000100: return "白川(熊本県)";
   case 890910000100: return "緑川水系(熊本県)";
@@ -4151,7 +4159,7 @@ const char* QZQSM::dc11pl2str(uint64_t code)
   case 890914003300: return "本庄川(宮崎県)";
   case 890915000100: return "小丸川(宮崎県)";
   case 890916000100: return "五ヶ瀬川・大瀬川(宮崎県)";
-  case 890917000100: return "番匠川(大分県)";
+  case 890917000100: return "番匠川水系(大分県)";
   case 890918000100: return "大野川水系(大分県)";
   case 890919000100: return "大分川(大分県)";
   case 890919001100: return "七瀬川(大分県)";
