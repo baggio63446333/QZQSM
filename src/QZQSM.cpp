@@ -230,7 +230,7 @@ const char* QZQSM::dc1ep2str(int code)
   case 180: return "北海道南西沖";
   case 181: return "北海道西方沖";
   case 182: return "石狩湾";
-  case 183: return "北海道西沖";
+  case 183: return "北海道北西沖";
   case 184: return "宗谷海峡";
   case 186: return "国後島付近";
   case 187: return "択捉島付近";
@@ -261,7 +261,7 @@ const char* QZQSM::dc1ep2str(int code)
   case 233: return "秋田県内陸南部";
   case 240: return "山形県庄内地方";
   case 241: return "山形県最上地方";
-  case 242: return "山形県村地方";
+  case 242: return "山形県村山地方";
   case 243: return "山形県置賜地方";
   case 250: return "福島県中通り";
   case 251: return "福島県浜通り";
@@ -497,8 +497,8 @@ const char* QZQSM::dc1ep2str(int code)
   case 952: return "フィリピン付近";
   case 953: return "インドネシア付近";
   case 954: return "グアム付近";
-  case 955: return "ニューギア付近";
-  case 956: return "ニュージランド付近";
+  case 955: return "ニューギニア付近";
+  case 956: return "ニュージーランド付近";
   case 957: return "オーストラリア付近";
   case 958: return "シベリア付近";
   case 959: return "ロシア西部";
@@ -4428,7 +4428,7 @@ const char* QZQSM::dc14dw2str(int code)
 const char* QZQSM::dc14pl2str(int code)
 {
   switch (code) {
-  case 1000: return "日本海北部及びオホーツク南日本海北部";
+  case 1000: return "日本海北部及びオホーツク海南部";
   case 1010: return "サハリン東方海上";
   case 1020: return "サハリン西方海上";
   case 1030: return "網走沖";
